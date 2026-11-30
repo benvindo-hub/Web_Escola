@@ -4,16 +4,23 @@ let ordem = {campo:'nome', asc:true};
 
 if(estudantes.length===0){
   estudantes = [
-    {id:1,nome:"Ana Paulo",matricula:"2024-001",curso:"Informática",ano:"3º Ano",email:"ana@email.com",notas:[16,15,17]},
-    {id:2,nome:"João Manuel",matricula:"2024-002",curso:"Informática",ano:"3º Ano",email:"joao@email.com",notas:[12,13,11]},
-    {id:3,nome:"Maria dos Santos",matricula:"2024-003",curso:"Gestão",ano:"2º Ano",email:"maria@email.com",notas:[18,19,17]},
-    {id:4,nome:"Pedro Kiala",matricula:"2024-004",curso:"Contabilidade",ano:"3º Ano",email:"pedro@email.com",notas:[8,9,7]},
+    {id:1,nome:"Ana Caiombo",matricula:"240987",curso:"Engenharia Informática",ano:"3º Ano",email:"ana@email.com",notas:[16,15,17]},
+    {id:2,nome:"Benvindo Cahingana",matricula:"243209",curso:"Engenharia Informática",ano:"3º Ano",email:"benvindo@email.com",notas:[12,13,11]},
+    {id:3,nome:"Isack Caetano",matricula:"257654",curso:"Economia e Gestão",ano:"2º Ano",email:"isack@email.com",notas:[18,19,17]},
+    {id:4,nome:"Geraldo Edmundo",matricula:"245476",curso:"Contabilidade",ano:"3º Ano",email:"geraldo@email.com",notas:[8,9,7]},
   ];
   salvar();
 }
 
-function salvar(){ localStorage.setItem('estudantes_equipa2', JSON.stringify(estudantes)); }
-function media(e){ if(!e.notas||e.notas.length===0) return 0; return e.notas.reduce((a,b)=>a+b,0)/e.notas.length; }
+function salvar(){ 
+  localStorage.setItem('estudantes_equipa2', JSON.stringify(estudantes)); 
+}
+
+function media(e){ 
+  if(!e.notas||e.notas.length===0) return 0; 
+  return e.notas.reduce((a,b)=>a+b,0)/e.notas.length; 
+}
+
 function classificacao(m){
   if(m===0) return "Sem Notas";
   if(m>=16) return "Excelente";
@@ -21,6 +28,7 @@ function classificacao(m){
   if(m>=10) return "Suficiente";
   return "Insuficiente";
 }
+
 function mostrar(id,btn){
   document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
   document.getElementById('sec-'+id).classList.remove('hidden');
@@ -28,6 +36,7 @@ function mostrar(id,btn){
   if(btn) btn.classList.add('active');
   render();
 }
+
 function guardarEstudante(e){
   e.preventDefault();
   let nome=document.getElementById('nome').value.trim();

@@ -63,25 +63,26 @@
       <div class="box">
         <h3 id="tituloForm">Registar Estudante</h3>
         <form id="formEst" onsubmit="guardarEstudante(event)">
-          <label>Nome Completo *</label><input id="nome" placeholder="Ex: Maria dos Santos" required>
+          <label>Nome Completo *</label><input id="nome" placeholder="Digite o nome" required>
           <div class="error" id="erroNome">Nome deve ter pelo menos 3 letras.</div>
-          <label>Nº de Estudante *</label><input id="matricula" placeholder="Ex: 2024-001" required>
+          <label>Nº de Estudante *</label><input id="matricula" placeholder="Digite o número de estudante" required>
           <div class="error" id="erroMat">Este estudante já existe.</div>
           <label>Curso *</label>
           <select id="curso" required>
             <option value="">-- Selecionar --</option>
+            <option>Ciência da Computação</option>
+	    <option>Contabilidade</option>
+	    <option>Direito</option>
             <option>Engenharia Informática</option>
             <option>Economia e Gestão</option>
-            <option>Contabilidade</option>
-            <option>Enfermagem</option>
-            <option>Direito</option>
-            <option>Ciência da Computação</option>
+	    <option>Enfermagem</option>
+      
           </select>
           <label>Ano</label>
             <select id="ano">
-            <option>1º Ano</option>
+            <option selected>1º Ano</option>
             <option>2º Ano</option>
-            <option selected>3º Ano</option>
+            <option>3º Ano</option>
             <option>4º Ano</option>
         </select>
           <label>Email</label><input id="email" type="email" placeholder="nome@email.com">
@@ -89,12 +90,28 @@
           <button type="button" class="btn gray" style="width:100%;margin-top:8px" onclick="cancelarEdicao()">Cancelar Edição</button>
         </form>
       </div>
+
       <div class="box">
         <h3>Lista de Estudantes</h3>
         <div class="toolbar">
           <input id="pesquisa" placeholder="🔍 Pesquisar por nome, matrícula ou curso..." oninput="render()">
-          <select id="filtroCurso" onchange="render()"><option value="">Todos os cursos</option><option>Informática</option><option>Gestão</option><option>Contabilidade</option><option>Enfermagem</option><option>Direito</option></select>
-          <select id="filtroClass" onchange="render()"><option value="">Todas classificações</option><option>Excelente</option><option>Bom</option><option>Suficiente</option><option>Insuficiente</option></select>
+          <select id="filtroCurso" onchange="render()">
+	    <option value="">Todos os cursos</option>
+	    <option>Ciência da Computação</option>
+	    <option>Contabilidade</option>
+	    <option>Direito</option>
+            <option>Engenharia Informática</option>
+            <option>Economia e Gestão</option>
+	    <option>Enfermagem</option>
+	   
+	  </select>
+          <select id="filtroClass" onchange="render()">
+	    <option value="">Todas classificações</option>
+	    <option>Excelente</option>
+	    <option>Bom</option>
+	    <option>Suficiente</option>
+	    <option>Insuficiente</option>
+	  </select>
         </div>
         <div style="overflow:auto"><table>
           <thead><tr><th onclick="ordenarPor('nome')">Nome ↕</th><th onclick="ordenarPor('matricula')">Matrícula ↕</th><th>Curso</th><th onclick="ordenarPor('media')">Média ↕</th><th>Classificação</th><th>Ações</th></tr></thead>
