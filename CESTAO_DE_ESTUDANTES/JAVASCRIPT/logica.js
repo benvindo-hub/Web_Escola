@@ -51,6 +51,12 @@ function guardarEstudante(e){
   document.getElementById('erroMat').style.display = duplicado ? 'block':'none';
   if(duplicado) ok=false;
   if(!curso){ alert("Seleciona o curso!"); return; }
+  if(!/^\d{8}$/.test(mat)){ 
+    const erroN=document.getElementById('erroMat');
+    erroN.textContent="Deve conter exatamente 8 dígitos";
+    erroN.style.display='block';
+    return;
+  }
   if(!ok) return;
   if(editId){
     let est=estudantes.find(x=>x.id===editId);

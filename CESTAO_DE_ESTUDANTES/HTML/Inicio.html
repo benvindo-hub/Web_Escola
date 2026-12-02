@@ -65,7 +65,7 @@
         <form id="formEst" onsubmit="guardarEstudante(event)">
           <label>Nome Completo *</label><input id="nome" placeholder="Digite o nome" required>
           <div class="error" id="erroNome">Nome deve ter pelo menos 3 letras.</div>
-          <label>Nº de Estudante *</label><input id="matricula" placeholder="Digite o número de estudante" required>
+          <label>Nº de Estudante *</label><input id="matricula" type="number" placeholder="Digite o número de estudante" required>
           <div class="error" id="erroMat">Este estudante já existe.</div>
           <label>Curso *</label>
           <select id="curso" required>
